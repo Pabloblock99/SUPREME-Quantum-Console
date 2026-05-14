@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Cryptocurrency Console - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .quantum-glow {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .terminal {
+            background: #0d1117;
+            font-family: 'Courier New', monospace;
+        }
+        .terminal-input {
+            background: transparent;
+            caret-color: #22c55e;
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body class="text-white font-sans">
+    <!-- Header -->
+    <header class="glass-card border-b border-indigo-500/30">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 flex items-center justify-center">
+                        <i class="fas fa-atom text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
+                            Quantum Crypto Console
+                        </h1>
+                        <p class="text-xs text-gray-400">v1.0.0 | Real-time Dashboard</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="flex items-center space-x-2">
+                        <span class="pulse-dot w-2 h-2 rounded-full bg-green-500"></span>
+                        <span class="text-sm text-gray-300" id="network-status">Connected: Ethereum Mainnet</span>
+                    </div>
+                    <div class="text-sm text-gray-400">
+                        <i class="fas fa-clock mr-1"></i>
+                        <span id="current-time">--:--:--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="glass-card rounded-xl p-4 quantum-glow">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Quantum Operations</p>
+                        <p class="text-2xl font-bold text-indigo-400" id="stat-quantum">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg bg-indigo-500/20 flex items-center justify-center">
+                        <i class="fas fa-atom text-indigo-400 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-xl p-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Deployments</p>
+                        <p class="text-2xl font-bold text-green-400" id="stat-deployments">0</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+                        <i class="fas fa-rocket text-green-400 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-xl p-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Tests Passed</p>
+                        <p class="text-2xl font-bold text-yellow-400" id="stat-tests">0%</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center">
+                        <i class="fas fa-check-circle text-yellow-400 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="glass-card rounded-xl p-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Security Score</p>
+                        <p class="text-2xl font-bold text-red-400" id="stat-security">--</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-lg bg-red-500/20 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-red-400 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Quantum Panel -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3 flex items-center justify-between">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-atom text-indigo-400 mr-2"></i>
+                            Quantum Operations
+                        </h2>
+                        <select class="bg-white/10 border border-white/20 rounded px-3 py-1 text-sm" id="quantum-backend">
+                            <option value="qiskit">Qiskit Aer</option>
+                            <option value="cirq">Google Cirq</option>
+                            <option value="pennylane">PennyLane</option>
+                        </select>
+                    </div>
+                    <div class="p-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="runQuantumRNG()" class="bg-indigo-600 hover:bg-indigo-700 rounded-lg p-4 text-left transition">
+                                <i class="fas fa-dice text-2xl mb-2"></i>
+                                <p class="font-semibold">Quantum RNG</p>
+                                <p class="text-xs text-gray-300">Generate secure random numbers</p>
+                            </button>
+                            <button onclick="runQKD()" class="bg-purple-600 hover:bg-purple-700 rounded-lg p-4 text-left transition">
+                                <i class="fas fa-key text-2xl mb-2"></i>
+                                <p class="font-semibold">Key Distribution</p>
+                                <p class="text-xs text-gray-300">BB84 / E91 protocols</p>
+                            </button>
+                            <button onclick="runGrover()" class="bg-pink-600 hover:bg-pink-700 rounded-lg p-4 text-left transition">
+                                <i class="fas fa-search text-2xl mb-2"></i>
+                                <p class="font-semibold">Grover's Search</p>
+                                <p class="text-xs text-gray-300">Quantum search algorithm</p>
+                            </button>
+                            <button onclick="runHashCircuit()" class="bg-blue-600 hover:bg-blue-700 rounded-lg p-4 text-left transition">
+                                <i class="fas fa-hashtag text-2xl mb-2"></i>
+                                <p class="font-semibold">Quantum Hash</p>
+                                <p class="text-xs text-gray-300">Quantum hash function</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blockchain Panel -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3 flex items-center justify-between">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-link text-green-400 mr-2"></i>
+                            Blockchain Operations
+                        </h2>
+                        <select class="bg-white/10 border border-white/20 rounded px-3 py-1 text-sm" id="network-select">
+                            <option value="ethereum">Ethereum Mainnet</option>
+                            <option value="sepolia">Sepolia Testnet</option>
+                            <option value="polygon">Polygon</option>
+                            <option value="arbitrum">Arbitrum</option>
+                        </select>
+                    </div>
+                    <div class="p-4">
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div class="bg-white/5 rounded-lg p-3">
+                                <p class="text-xs text-gray-400">Block Number</p>
+                                <p class="text-lg font-mono" id="block-number">--</p>
+                            </div>
+                            <div class="bg-white/5 rounded-lg p-3">
+                                <p class="text-xs text-gray-400">Gas Price</p>
+                                <p class="text-lg font-mono" id="gas-price">--</p>
+                            </div>
+                            <div class="bg-white/5 rounded-lg p-3">
+                                <p class="text-xs text-gray-400">Chain ID</p>
+                                <p class="text-lg font-mono" id="chain-id">--</p>
+                            </div>
+                        </div>
+                        <div class="flex space-x-3">
+                            <button onclick="refreshBlockchain()" class="flex-1 bg-green-600 hover:bg-green-700 rounded-lg py-2 transition">
+                                <i class="fas fa-sync-alt mr-2"></i>Refresh
+                            </button>
+                            <button onclick="showDeployModal()" class="flex-1 bg-blue-600 hover:bg-blue-700 rounded-lg py-2 transition">
+                                <i class="fas fa-rocket mr-2"></i>Deploy
+                            </button>
+                            <button onclick="showVerifyModal()" class="flex-1 bg-purple-600 hover:bg-purple-700 rounded-lg py-2 transition">
+                                <i class="fas fa-check mr-2"></i>Verify
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terminal -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3 flex items-center justify-between">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-terminal text-yellow-400 mr-2"></i>
+                            Console Terminal
+                        </h2>
+                        <button onclick="clearTerminal()" class="text-gray-400 hover:text-white text-sm">
+                            <i class="fas fa-trash mr-1"></i>Clear
+                        </button>
+                    </div>
+                    <div class="terminal p-4 h-64 overflow-y-auto scrollbar-thin" id="terminal-output">
+                        <div class="text-green-400 mb-2">Quantum Crypto Console v1.0.0</div>
+                        <div class="text-gray-500 mb-4">Type 'help' for available commands</div>
+                    </div>
+                    <div class="border-t border-white/10 p-3 flex items-center">
+                        <span class="text-green-400 mr-2">qcrypto></span>
+                        <input type="text" id="terminal-input" 
+                            class="terminal-input flex-1 outline-none text-green-400"
+                            placeholder="Enter command..."
+                            onkeypress="handleTerminalInput(event)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Wallet Panel -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-wallet text-yellow-400 mr-2"></i>
+                            Wallet
+                        </h2>
+                    </div>
+                    <div class="p-4">
+                        <div class="bg-white/5 rounded-lg p-3 mb-4" id="wallet-info">
+                            <p class="text-xs text-gray-400 mb-1">Address</p>
+                            <p class="font-mono text-sm truncate" id="wallet-address">No wallet loaded</p>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-3 mb-4">
+                            <p class="text-xs text-gray-400 mb-1">Balance</p>
+                            <p class="text-2xl font-bold text-yellow-400" id="wallet-balance">0.0000 ETH</p>
+                        </div>
+                        <div class="space-y-2">
+                            <button onclick="createWallet()" class="w-full bg-yellow-600 hover:bg-yellow-700 rounded-lg py-2 transition">
+                                <i class="fas fa-plus mr-2"></i>New Wallet
+                            </button>
+                            <button onclick="showImportModal()" class="w-full bg-white/10 hover:bg-white/20 rounded-lg py-2 transition">
+                                <i class="fas fa-upload mr-2"></i>Import Wallet
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-history text-blue-400 mr-2"></i>
+                            Recent Activity
+                        </h2>
+                    </div>
+                    <div class="p-4 max-h-64 overflow-y-auto scrollbar-thin" id="activity-log">
+                        <div class="text-center text-gray-500 py-4">
+                            No recent activity
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Status -->
+                <div class="glass-card rounded-xl overflow-hidden">
+                    <div class="border-b border-white/10 px-4 py-3">
+                        <h2 class="font-semibold flex items-center">
+                            <i class="fas fa-shield-alt text-red-400 mr-2"></i>
+                            Security Status
+                        </h2>
+                    </div>
+                    <div class="p-4">
+                        <div class="space-y-3" id="security-checks">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-300">Reentrancy Guard</span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-300">Access Control</span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-300">Integer Overflow</span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-300">Flash Loan Attack</span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="deploy-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50">
+        <div class="glass-card rounded-xl p-6 w-full max-w-md mx-4">
+            <h3 class="text-xl font-bold mb-4">Deploy Contract</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Contract Name</label>
+                    <input type="text" id="deploy-contract-name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Constructor Arguments (comma separated)</label>
+                    <input type="text" id="deploy-args" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-2">
+                </div>
+                <div class="flex space-x-3">
+                    <button onclick="deployContract()" class="flex-1 bg-blue-600 hover:bg-blue-700 rounded-lg py-2 transition">Deploy</button>
+                    <button onclick="hideDeployModal()" class="flex-1 bg-white/10 hover:bg-white/20 rounded-lg py-2 transition">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+# Quantum Cryptocurrency Console Configuration
+# Version: 1.0.0
+
+project:
+  name: "QuantumCryptoConsole"
+  version: "1.0.0"
+  description: "Quantum-Resistant Cryptocurrency Testing & Deployment Console"
+  author: "Quantum Crypto Team"
+
+# Quantum Computing Settings
+quantum:
+  default_backend: "aer_simulator"
+  shots: 1024
+  optimization_level: 3
+  
+  # IBM Quantum Configuration
+  ibm_quantum:
+    enabled: false
+    instance: "ibm-q/open/main"
+    backend: "ibmq_qasm_simulator"
+  
+  # Local Simulator Settings
+  simulator:
+    noise_model: true
+    coupling_map: null
+    basis_gates: null
+
+# Post-Quantum Cryptography Settings
+pqc:
+  default_algorithm: "kyber_1024"
+  signature_algorithm: "dilithium_5"
+  
+  algorithms:
+    key_encapsulation:
+      - "kyber_512"
+      - "kyber_768"
+      - "kyber_1024"
+    signatures:
+      - "dilithium_2"
+      - "dilithium_3"
+      - "dilithium_5"
+      - "falcon_512"
+      - "sphincs_sha2_192f"
+
+# Blockchain Settings
+blockchain:
+  default_network: "local"
+  
+  networks:
+    local:
+      chain_id: 31337
+      rpc_url: "http://127.0.0.1:8545"
+      explorer_url: null
+      
+    sepolia:
+      chain_id: 11155111
+      rpc_url: "${SEPOLIA_RPC_URL}"
+      explorer_url: "https://sepolia.etherscan.io"
+      
+    mainnet:
+      chain_id: 1
+      rpc_url: "${MAINNET_RPC_URL}"
+      explorer_url: "https://etherscan.io"
+      
+    polygon:
+      chain_id: 137
+      rpc_url: "${POLYGON_RPC_URL}"
+      explorer_url: "https://polygonscan.com"
+      
+    arbitrum:
+      chain_id: 42161
+      rpc_url: "${ARBITRUM_RPC_URL}"
+      explorer_url: "https://arbiscan.io"
+
+# Smart Contract Settings
+contracts:
+  compiler_version: "0.8.24"
+  optimizer_enabled: true
+  optimizer_runs: 200
+  
+  verification:
+    enabled: true
+    api_keys:
+      etherscan: "${ETHERSCAN_API_KEY}"
+      polygonscan: "${POLYGONSCAN_API_KEY}"
+      arbiscan: "${ARBISCAN_API_KEY}"
+
+# Testing Settings
+testing:
+  default_framework: "pytest"
+  coverage_threshold: 80
+  fuzz_runs: 1000
+  invariant_runs: 100
+  
+  gas_reporting:
+    enabled: true
+    currency: "gwei"
+    gas_price: 20
+
+# Deployment Settings
+deployment:
+  confirmations: 3
+  max_fee_per_gas: 100000000000  # 100 gwei
+  max_priority_fee_per_gas: 2000000000  # 2 gwei
+  
+  multicall:
+    enabled: true
+    gas_limit: 15000000
+  
+  proxy:
+    enabled: true
+    type: "uups"  # UUPS, Transparent, Beacon
+
+# Security Settings
+security:
+  slither:
+    enabled: true
+    sarif_output: true
+  
+  mythril:
+    enabled: false
+    execution_timeout: 300
+  
+  echidna:
+    enabled: false
+    test_limit: 50000
+
+# Monitoring Settings
+monitoring:
+  enabled: true
+  prometheus:
+    port: 9090
+  
+  alerts:
+    enabled: false
+    slack_webhook: "${SLACK_WEBHOOK_URL}"
+    discord_webhook: "${DISCORD_WEBHOOK_URL}"
+  
+  logging:
+    level: "INFO"
+    file: "logs/console.log"
+    rotation: "100 MB"
+    retention: "30 days"
+
+# Web Interface Settings
+web:
+  enabled: true
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  secret_key: "${WEB_SECRET_KEY}"
+  
+  cors:
+    enabled: true
+    origins:
+      - "http://localhost:3000"
+      - "http://localhost:5000"
+
+# Database Settings
+database:
+  type: "sqlite"
+  path: "data/console.db"
+  
+  # For production
+  # type: "postgresql"
+  # host: "${DB_HOST}"
+  # port: 5432
+  # name: "${DB_NAME}"
+  # user: "${DB_USER}"
+  # password: "${DB_PASSWORD}"
+
+# Automation Settings
+automation:
+  ci_enabled: true
+  auto_test: true
+  auto_deploy: false
+  
+  triggers:
+    on_commit: true
+    on_schedule: "0 0 * * *"  # Daily at midnight
+    
+  notifications:
+    on_success: false
+    on_failure: true

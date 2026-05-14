@@ -1,0 +1,147 @@
+```css
+* {
+  /* General resets and box-sizing */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f4;
+}
+
+.console-container {
+  width: 100%;
+  max-width: 800px; /* Fixed max-width */
+  margin: 20px auto;
+  background-color: #2e2e2e;
+  color: #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  height: 500px; /* Fixed height for the console */
+}
+
+.console-header {
+  background-color: #3c3c3c;
+  padding: 10px 15px;
+  border-bottom: 1px solid #4a4a4a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.console-title {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.console-controls button {
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 1.2em;
+  margin-left: 5px;
+  transition: color 0.2s ease;
+}
+
+.console-controls button:hover {
+  color: #fff;
+}
+
+.console-body {
+  flex-grow: 1; /* Allows body to take available space */
+  padding: 15px;
+  overflow-y: auto; /* Enables scrolling for the content */
+  font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 0.95em;
+  white-space: pre-wrap; /* Preserves whitespace and wraps lines */
+  word-break: break-word; /* Breaks long words if necessary */
+}
+
+.console-body .log-message {
+  margin-bottom: 8px;
+  border-left: 3px solid transparent;
+  padding-left: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.console-body .log-message.info {
+  border-left-color: #007bff; /* Blue for info */
+}
+
+.console-body .log-message.success {
+  border-left-color: #28a745; /* Green for success */
+}
+
+.console-body .log-message.warning {
+  border-left-color: #ffc107; /* Yellow for warning */
+}
+
+.console-body .log-message.error {
+  border-left-color: #dc3545; /* Red for error */
+  color: #f8d7da; /* Lighter text for errors */
+}
+
+.console-body .log-message.debug {
+  border-left-color: #6c757d; /* Gray for debug */
+  opacity: 0.7;
+}
+
+.console-body .log-message span {
+  color: #999; /* Timestamp color */
+  margin-right: 10px;
+  font-size: 0.9em;
+}
+
+.console-footer {
+  background-color: #3c3c3c;
+  padding: 10px 15px;
+  border-top: 1px solid #4a4a4a;
+  display: flex;
+  align-items: center;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.console-footer input[type="text"] {
+  flex-grow: 1;
+  background-color: #4a4a4a;
+  color: #e0e0e0;
+  border: 1px solid #5a5a5a;
+  padding: 8px 12px;
+  border-radius: 4px;
+  outline: none;
+  font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+  transition: border-color 0.2s ease;
+}
+
+.console-footer input[type="text"]:focus {
+  border-color: #007bff;
+}
+
+.console-footer button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+  font-size: 0.9em;
+  transition: background-color 0.2s ease;
+}
+
+.console-footer button:hover {
+  background-color: #0056b3;
+}
+```
