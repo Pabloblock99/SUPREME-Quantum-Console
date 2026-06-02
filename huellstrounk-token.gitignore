@@ -1,0 +1,78 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# HUELLSTROUNK SUPREME TOKEN - .gitignore
+# ═══════════════════════════════════════════════════════════════════════════
+# Copyright © 2024 Albert Huellstrounk
+# All Rights Reserved. Unalterable. Untouchable.
+# ═══════════════════════════════════════════════════════════════════════════
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+artifacts/
+cache/
+typechain/
+typechain-types/
+
+# Coverage
+coverage/
+coverage.json
+.nyc_output/
+
+# Hardhat
+hardhat-network-fork.json
+
+# Environment variables - NEVER COMMIT THESE
+.env
+.env.local
+.env.*.local
+
+# IDE and Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+.temp/
+
+# Build
+dist/
+build/
+
+# Secrets - NEVER COMMIT
+*.pem
+*.key
+secrets/
+.secrets/
+
+# ═══════════════════════════════════════════════════════════════════════════
+# PROTECT THE CREATOR ATTRIBUTION
+# The following files contain immutable creator attribution and must NEVER
+# be modified or removed. They are protected by the Huellstrounk License.
+# ═══════════════════════════════════════════════════════════════════════════
+# contracts/HuellstrounkToken.sol - CONTAINS CREATOR ATTRIBUTION
+# LICENSE - CONTAINS COPYRIGHT NOTICE
+# README.md - CONTAINS CREATOR ATTRIBUTION
+# ═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,59 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# THE FINEST GRAIN ERC1155a - GITIGNORE
+# License: EXCLUSIVE PROPERTY OF ALBERT HUELLSTROUNK
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+artifacts/
+cache/
+typechain/
+typechain-types/
+coverage/
+coverage.json
+.nyc_output/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Deployment
+deployments/
+broadcast/
+
+# Coverage
+coverage/
+.coverage_contracts/
+
+# Slither
+slither-report/
+
+# Hardhat
+hardhat-network-fork.json
+
+# Secrets (never commit these)
+*.pem
+*.key
+secrets.json
