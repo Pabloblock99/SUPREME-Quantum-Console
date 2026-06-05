@@ -1,4 +1,6 @@
 {
   "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "features": {}
-}
+  "features": {{
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {"ghcr.io/helpers4/devcontainer/auto-header:1": {"ghcr.io/helpers4/devcontainer/auto-header:1": {"ghcr.io/helpers4/devcontainer/package-auto-install:1": {"ghcr.io/helpers4/devcontainer/package-auto-install:1": {"ghcr.io/miguelrodo/devcontainerfeatures/repos:3": {"ghcr.io/miguelrodo/devcontainerfeatures/repos:3": {"ghcr.io/miguelrodo/devcontainerfeatures/repos:3": {"ghcr.io/hspaans/devcontainer-features/ansible-lint:2": {"ghcr.io/devcontainers-extra/features/drone-cli:1": {"ghcr.io/sliekens/devcontainer-features/claude:1": {"ghcr.io/wcgomes/devcontainer-features/agency-agents:0": {"ghcr.io/eliises/devcontainer-features/devcontainers-cli:1": {"ghcr.io/devcontainers-extra/features/ant-sdkman:2": {"ghcr.io/devcontainers/features/anaconda:1": {"ghcr.io/devcontainers/features/anaconda:1": {"ghcr.io/devcontainers/features/anaconda:1":{"ghcr.io/miguelrodo/devcontainerfeatures/repos:3": { "https://github.com/Pabloblock99/SUPREME-Quantum-Console.git" }
+  
